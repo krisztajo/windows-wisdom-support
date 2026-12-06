@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as KapcsolatRouteImport } from './routes/kapcsolat'
+import { Route as SzolgaltatasokRouteImport } from './routes/szolgaltatasok'
+import { Route as WindowsSegitsegRouteImport } from './routes/windows-segitseg'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KapcsolatRoute = KapcsolatRouteImport.update({
+  id: '/kapcsolat',
+  path: '/kapcsolat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SzolgaltatasokRoute = SzolgaltatasokRouteImport.update({
+  id: '/szolgaltatasok',
+  path: '/szolgaltatasok',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WindowsSegitsegRoute = WindowsSegitsegRouteImport.update({
+  id: '/windows-segitseg',
+  path: '/windows-segitseg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/szolgaltatasok': typeof SzolgaltatasokRoute
+  '/windows-segitseg': typeof WindowsSegitsegRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/szolgaltatasok': typeof SzolgaltatasokRoute
+  '/windows-segitseg': typeof WindowsSegitsegRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/kapcsolat': typeof KapcsolatRoute
+  '/szolgaltatasok': typeof SzolgaltatasokRoute
+  '/windows-segitseg': typeof WindowsSegitsegRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/kapcsolat' | '/szolgaltatasok' | '/windows-segitseg'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/kapcsolat' | '/szolgaltatasok' | '/windows-segitseg'
+  id: '__root__' | '/' | '/kapcsolat' | '/szolgaltatasok' | '/windows-segitseg'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  KapcsolatRoute: typeof KapcsolatRoute
+  SzolgaltatasokRoute: typeof SzolgaltatasokRoute
+  WindowsSegitsegRoute: typeof WindowsSegitsegRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kapcsolat': {
+      id: '/kapcsolat'
+      path: '/kapcsolat'
+      fullPath: '/kapcsolat'
+      preLoaderRoute: typeof KapcsolatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/szolgaltatasok': {
+      id: '/szolgaltatasok'
+      path: '/szolgaltatasok'
+      fullPath: '/szolgaltatasok'
+      preLoaderRoute: typeof SzolgaltatasokRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/windows-segitseg': {
+      id: '/windows-segitseg'
+      path: '/windows-segitseg'
+      fullPath: '/windows-segitseg'
+      preLoaderRoute: typeof WindowsSegitsegRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  KapcsolatRoute: KapcsolatRoute,
+  SzolgaltatasokRoute: SzolgaltatasokRoute,
+  WindowsSegitsegRoute: WindowsSegitsegRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
