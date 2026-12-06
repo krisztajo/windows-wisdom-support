@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Site structure
+- Keep shared navigation and footer in the root shell and use separate Hungarian content routes so each page has its own metadata.
+- Keep contact values and service definitions in the shared site content module so phone links remain consistent.
+- Render the location through Google Maps Embed with the managed browser key; suppress embeds on credential-bearing preview hosts to avoid exposing access credentials.
